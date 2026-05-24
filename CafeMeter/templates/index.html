@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CafeMeter</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="blur blur1"></div>
+    <div class="blur blur2"></div>
+
+    <div class="main-container">
+
+        <div class="header">
+
+            <h1>CafeMeter ☕</h1>
+
+            <p>
+                Vote for your favorite coffee and see live ratings update instantly.
+            </p>
+
+        </div>
+
+        <div class="coffee-grid">
+
+            {% for coffee in coffees %}
+
+            <div class="coffee-card">
+
+                <img src="{{ coffee[2] }}" alt="{{ coffee[1] }}">
+
+                <div class="card-content">
+
+                    <h2>{{ coffee[1] }}</h2>
+
+                    <p>{{ coffee[3] }}</p>
+
+                    <div class="vote-section">
+
+                        <span class="vote-count" id="votes-{{ coffee[0] }}">
+                            ☕ {{ coffee[4] }} Votes
+                        </span>
+
+                        <button data-id="{{ coffee[0] }}" class="vote-btn">
+                            Vote
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e130c, #9a8478);
+    overflow-x: hidden;
+    position: relative;
+    padding: 40px;
+}
+
+.blur {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+}
+
+.blur1 {
+    background: #ffb347;
+    top: -100px;
+    left: -100px;
+}
+
+.blur2 {
+    background: #ffcc70;
+    bottom: -100px;
+    right: -100px;
+}
+
+.main-container {
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header h1 {
+    color: white;
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #f3f4f6;
+    font-size: 18px;
+}
+
+.coffee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+}
+
+.coffee-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    overflow: hidden;
+    transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.coffee-card:hover {
+    transform: translateY(-10px);
+}
+
+.coffee-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h2 {
+    color: white;
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.card-content p {
+    color: #f3f4f6;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.vote-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vote-count {
+    color: #fff;
+    font-weight: 600;
+}
+
+button {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff9966, #ff5e62);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+@media(max-width: 768px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 42px;
+    }
+
+}
